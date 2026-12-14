@@ -49,7 +49,7 @@ from src.utils.tracking import add_log_file, get_logger, log_experiment
 
 logger = get_logger("evaluate_tta", Path("results/logs/evaluate_tta.log"))
 
-MODES = ("none", "full", "mcgtta")
+MODES = ("none", "full", "mcgtta", "random")
 
 
 def parse_modes(spec: str) -> list[str]:
@@ -184,6 +184,8 @@ def main() -> None:
                    help="Total views including identity (max 6; mcgtta uses the scale views)")
     p.add_argument("--budget", type=float, default=0.28,
                    help="Max trigger rate used for the sweep's tau recommendation")
+    p.add_argument("--random-reps", type=int, default=10,
+                   help="Random-gating control: repetitions at matched trigger rate")
     p.add_argument("--batch-size", type=int, default=None)
     p.add_argument("--max-samples", type=int, default=None,
                    help="Stratified subsample for smoke tests")
@@ -276,7 +278,8 @@ def main() -> None:
             if device.type == "cuda":
                 torch.cuda.synchronize()
 
-            idx_T = np.arange(n) if "full" in modes else union_trigger(p0, taus)
+            idx_T = (np.arange(n) if "full" in modes or "random" in modes
+                     else union_trigger(p0, taus))
             logger.info("Union trigger set: %d/%d rows (%.1f%%) get extra views once",
                         len(idx_T), n, 100 * len(idx_T) / n)
             rest = forward_views(model, [imgs[i] for i in idx_T], views[1:],
@@ -300,6 +303,38 @@ def main() -> None:
                 else:
                     probs, trig, extra, n_esc = simulate_mcgtta(
                         probs_T, idx_T, p0, tau, view_names)
+                if mode == "random":
+                    # Random-gating control: same trigger count as the
+                    # confidence gate at this tau, rows drawn uniformly.
+                    n_gated = int((p0.max(1) < tau).sum())
+                    rng = np.random.default_rng(cfg.project.seed)
+                    for rep in range(args.random_reps):
+                        r_rows = rng.choice(n, size=n_gated, replace=False)
+                        probs, trig, extra, n_esc = simulate_mcgtta(
+                            probs_T, idx_T, p0, tau, view_names,
+                            rows_override=r_rows)
+                        variant_r = f"random{args.tta_views}_t{int(round(tau*100))}_r{rep}"
+                        if rep == 0:
+                            yt_r = y_true
+                            pc = probs
+                            if args.restrict_classes:
+                                yt_r, _, pc, classes = apply_restrict_classes(
+                                    y_true, pc.argmax(1), pc, classes, eval_name)
+                            m, subj = save_outputs(cfg, args.model, variant_r,
+                                                   eval_name, df, yt_r, pc,
+                                                   classes, trig, p0.max(1),
+                                                   figures=False)
+                        else:
+                            m = compute_metrics(yt_r, probs.argmax(1), classes)
+                            m["auc_macro"] = macro_auc(yt_r, probs, len(classes))
+                            tmp = df.copy()
+                            for i, c in enumerate(classes):
+                                tmp[f"prob_{c}"] = probs[:, i]
+                            subj = subject_stats(tmp, probs, classes)
+                        rows.append(summary_row(args.model, mode, variant_r, tau,
+                                                n, int(trig.sum()), n_esc, extra,
+                                                base_single_ms, m, subj, classes))
+                    continue
                 variant = variant_name(mode, tau, args.tta_views)
                 yt = y_true
                 pc = probs

@@ -92,13 +92,17 @@ def union_trigger(p0: np.ndarray, taus: list[float]) -> np.ndarray:
 
 
 def simulate_mcgtta(probs_T: np.ndarray, idx_T: np.ndarray, p0: np.ndarray,
-                    tau: float, view_names: list[str]):
+                    tau: float, view_names: list[str],
+                    rows_override: np.ndarray | None = None):
     """MCG-TTA (Multi-Scale Consistency-Guided TTA): replayed on cached views.
 
     Rows with max prob < tau first receive the scale probe views (mirroring
     the MPAC block's multi-dilation paths). If the probes agree with the base
     prediction and each other, the final prob is the mean of identity+probes;
     on disagreement the row escalates to all K views. Non-gated rows keep p0.
+
+    rows_override: explicit set of rows to gate (random-gating control);
+    gated rows are limited to idx_T (cached views).
 
     probs_T: (T, K, C) probs for rows idx_T (view 0 = identity).
     Returns (probs (N, C), trigger mask (N,), n_extra_forwards, n_escalated).
@@ -112,7 +116,14 @@ def simulate_mcgtta(probs_T: np.ndarray, idx_T: np.ndarray, p0: np.ndarray,
     t_of_row = -np.ones(n, dtype=int)
     t_of_row[idx_T] = np.arange(len(idx_T))
 
-    rows = np.where((conf < tau) & in_T)[0]
+    if rows_override is None:
+        rows = np.where((conf < tau) & in_T)[0]
+        trig = (conf < tau) & in_T
+    else:
+        rows = np.asarray(rows_override)
+        rows = rows[in_T[rows]]
+        trig = np.zeros(n, bool)
+        trig[rows] = True
     tt = t_of_row[rows]
 
     probs = p0.copy()
@@ -123,7 +134,7 @@ def simulate_mcgtta(probs_T: np.ndarray, idx_T: np.ndarray, p0: np.ndarray,
     probs[rows[~esc]] = probs_T[tt[~esc]][:, used].mean(axis=1)
     probs[rows[esc]] = probs_T[tt[esc]].mean(axis=1)
     extra = len(rows) * len(probes) + int(esc.sum()) * (k - 1 - len(probes))
-    return probs, (conf < tau) & in_T, int(extra), int(esc.sum())
+    return probs, trig, int(extra), int(esc.sum())
 
 
 def run_tta_eval(model, df: pd.DataFrame, cfg, device, mode: str = "none",
