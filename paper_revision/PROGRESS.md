@@ -122,3 +122,10 @@ outputs into its own folder here; `logs/` holds full stdout/stderr.
         --device cpu --threads 1: none 28.3s (20.2ms/img), mcgtta 55.1s
         (39.3ms/img), full 164.7s (117.7ms/img); peak RSS 1.4-1.5GB.
         base_single 14.6-14.8ms matches R6 profiled 14.52ms -> consistent CPU.
+
+[16:13] R11 s456 strategy ablation: vendored old multi-strategy code (commit
+        52618af -> paper_revision/scripts/strats_s456/) and ran all 5 strategies
+        on lsnet s456 checkpoint. Result: conf replicates MCG-TTA's s456 patient
+        gain (F1 .8713, LGG 10/12) -> gain is gate-driven, not mechanism-driven.
+        MCG-TTA edge = cost: 1394 vs 2150 extra forwards (35% fewer), same
+        patient metrics. subject strategy got best patient F1 (.8998, 11/12).

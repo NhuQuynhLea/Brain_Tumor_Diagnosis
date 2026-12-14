@@ -178,3 +178,22 @@ trigger 31.9%), validating the implementation.
 MCG-TTA = **2.99x measured speedup over full TTA** (tta_s 27.1 vs 136.7 s);
 1.94x over base, matching the modelled 1.92x. Single-image latency
 14.6-14.8 ms inside these runs confirms the R6 profiled 14.52 ms.
+
+## R11 — s456 full strategy ablation (completes 3-seed Table IV)
+
+Recovered the old multi-strategy code (vendored at commit 52618af) and ran
+conf/subject/weakclass/disagree/scalempac on LS-Net BraTS s456:
+
+| strategy | trig% | slice F1 | patient F1 | LGG | extra fwd | modelled ms |
+|---|---|---|---|---|---|---|
+| conf      | 30.7 | 85.02 | 87.13 | 10/12 | 2150 | 11.76 |
+| subject   | 35.7 | 84.50 | **89.98** | **11/12** | 2500 | 12.92 |
+| weakclass | 43.0 | 85.02 | 87.13 | 10/12 | 3010 | 14.61 |
+| disagree  | 30.7 | 84.14 | 87.13 | 10/12 | 890  | 7.59  |
+| scalempac | 30.7 | 84.85 | 87.13 | 10/12 | 1394 | 9.26  |
+
+**Verdict:** the s456 patient-level gain is GATE-driven, not mechanism-driven —
+simple `conf` reproduces MCG-TTA's patient F1 (.8713) and LGG (10/12) exactly.
+MCG-TTA's defensible edge is efficiency: 1394 vs 2150 extra forwards (-35%) at
+equal-or-better slice F1 vs conf on 2/3 seeds. Supports the honest claim:
+"MCG-TTA ~= confidence-gated full TTA in accuracy at ~20-35% lower compute."
