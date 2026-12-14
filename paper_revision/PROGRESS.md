@@ -115,3 +115,10 @@ outputs into its own folder here; `logs/` holds full stdout/stderr.
 [11:46] ROUND3-FIX R10: real MCG-TTA wall-clock path added to run_tta_eval (probe+escalation);
         measured CPU mcgtta 4.99s total / 3.57 ms-per-slice vs full-TTA 14.34s / 10.24 ms
 [11:46] ROUND3-FIX peak RSS for full eval pipeline: 1479 MB (mem_watch)
+
+[15:41] R10-REDO: prior "CPU" timings were GPU — CUDA_VISIBLE_DEVICES="" did not
+        hide device on Windows (log showed device: cuda). Files renamed *_GPU.
+        New --device/--threads flags added to evaluate_tta.py; reran 3 rows at
+        --device cpu --threads 1: none 28.3s (20.2ms/img), mcgtta 55.1s
+        (39.3ms/img), full 164.7s (117.7ms/img); peak RSS 1.4-1.5GB.
+        base_single 14.6-14.8ms matches R6 profiled 14.52ms -> consistent CPU.

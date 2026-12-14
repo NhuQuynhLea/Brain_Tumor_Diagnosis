@@ -191,6 +191,11 @@ def main() -> None:
                    help="Stratified subsample for smoke tests")
     p.add_argument("--restrict-classes", action="store_true")
     p.add_argument("--name", default=None, help="Run name suffix: <ts>_tta_<name>")
+    p.add_argument("--device", default="auto",
+                   choices=["auto", "cpu", "cuda"],
+                   help="Force compute device (default: auto)")
+    p.add_argument("--threads", type=int, default=0,
+                   help="torch.set_num_threads(N); 0 = leave default")
     args = p.parse_args()
 
     cfg = load_config(args.config)
@@ -198,7 +203,14 @@ def main() -> None:
     add_log_file(logger, run_dir / "logs" / "evaluate_tta.log")
     logger.info("Run dir: %s", run_dir)
     seed_everything(cfg.project.seed)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if args.threads > 0:
+        torch.set_num_threads(args.threads)
+    if args.device == "auto":
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    else:
+        device = torch.device(args.device)
+    logger.info("Device: %s | torch threads: %d",
+                device, torch.get_num_threads())
     batch_size = args.batch_size or cfg.training.batch_size
 
     manifest = Path(args.csv) if args.csv else Path(cfg.paths.processed_data) / f"{args.split}.csv"

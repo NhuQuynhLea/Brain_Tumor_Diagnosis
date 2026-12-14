@@ -1,0 +1,6 @@
+{
+  "cmd": ".venv/Scripts/python.exe scripts/evaluate_tta.py --config configs/config_brats.yaml --model lsnet --checkpoint results/runs/20261007_221751_run_all_brats_ft_s42/models/lsnet/best.pt --tta full --tta-views 6 --name cpu1t_full --device cpu --threads 1",
+  "peak_rss_mb": 1444.5,
+  "samples": 669,
+  "returncode": 0
+}

@@ -1,0 +1,15 @@
+{
+  "mode": "none",
+  "n_views": 6,
+  "n_samples": 1400,
+  "n_triggered": 0,
+  "n_escalated": 0,
+  "trigger_rate": 0.0,
+  "load_s": 0.848,
+  "pass1_s": 27.494,
+  "tta_s": 0.0,
+  "total_s": 28.342,
+  "effective_ms_per_slice": 20.24,
+  "base_single_ms": 14.802500139921904,
+  "modelled_ms": 14.8
+}

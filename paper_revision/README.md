@@ -15,7 +15,7 @@ folder can be zipped/moved as-is. Start with `SUMMARY.md`.
 | `R3_mcgtta_backbones/` | MCG-TTA vs base on all 12 BraTS backbones (metrics + subject metrics + timing JSONs) | 3c |
 | `R4_near_duplicates/` | Nickparvar near-dup audit: 17% test↔train pairs, contact sheet PNG, de-duplicated metrics for 11 models × 3 seeds | 4a |
 | `R5_statistics/` | Bootstrap CIs, TOST equivalence, McNemar, Wilson CIs on LGG recall | 2c, 4c |
-| `R6_cpu_profiling/` | Honest CPU profile: i7-14700, 1-thread, 50wu/200timed, median+p95, RSS, env info, batched wall-clock TTA | 1, 5 |
+| `R6_cpu_profiling/` | Honest CPU profile: i7-14700, 1-thread, 50wu/200timed, median+p95, RSS, env info. NOTE: `*_GPU.json` wall-clock TTA files here accidentally ran on CUDA; real 1-thread CPU wall-clock is in `R10_cpu_mcgtta_mem/cpu1t_*` | 1, 5 |
 | `R7_existing_ablation/` | Stored ablation runs (conf/disagree/weakclass/subject + 5-view Full-TTA ceiling) — restore to the paper's Table IV | 5 |
 | `R8_random_gating/` | Random-gating control, 10 reps at matched trigger rate (gate adds +1.16 pp F1) | 5 |
 | `docs/` | Review form (.docx), reproduction report, pre-submission analysis notes | reference |

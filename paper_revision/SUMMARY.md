@@ -157,22 +157,24 @@ LS-Net patient F1 3-seed: .8723+-.0370; LGG pooled 28/36 = .778.
 - Pooled patient F1: base .8723 vs MCG-TTA .8781 -> patient-level effect is
   seed-dependent and nets ~neutral, NOT a consistent cost.
 
-## R10 — real CPU MCG-TTA wall-clock + peak memory (i7-14700, 1-thread env)
+## R10 — real CPU MCG-TTA wall-clock + peak memory (i7-14700, 1 thread)
+
+CORRECTED (round 3b): the first "CPU" timings actually ran on CUDA —
+CUDA_VISIBLE_DEVICES="" did not hide the GPU on Windows (log showed
+device: cuda). New --device/--threads flags added to evaluate_tta.py;
+reran with --device cpu --threads 1. Old files kept as *_GPU.json in
+R6_cpu_profiling/ and R10_cpu_mcgtta_mem/.
 
 New real timed path in run_tta_eval (probe pass on gated rows + escalation
-pass on disagreements) — matches replay-path metrics exactly (F1 .8552,
+pass on disagreements) — matches replay-path metrics exactly (F1 .8561,
 trigger 31.9%), validating the implementation.
 
-| pipeline | total_s (1400 img) | ms/slice |
-|---|---|---|
-| base (none)   | 2.81  | 2.00 |
-| MCG-TTA real  | 4.99  | 3.57 |
-| full-TTA      | 14.34 | 10.24 |
+| pipeline (1-thread CPU, 1400 img) | total_s | ms/slice | peak RSS |
+|---|---|---|---|
+| base (none)   | 28.3   | 20.2   | 1.42 GB |
+| MCG-TTA real  | 55.1   | 39.3   | 1.47 GB |
+| full-TTA      | 164.7  | 117.7  | 1.44 GB |
 
-MCG-TTA = **2.87x faster than full TTA measured wall-clock** (tta_s 2.13s vs
-11.52s). Peak process RSS: ~1.48 GB for the full eval pipeline.
-
-Caution: base_single_ms inside evaluate_tta runs (2.1-4.6 ms) is inconsistent
-with the profiled single-image latency (14.52 ms, 50wu/200timed protocol) —
-quote the cpu_profile_1t.csv protocol for single-image latency and the
-wall-clock table for pipeline throughput.
+MCG-TTA = **2.99x measured speedup over full TTA** (tta_s 27.1 vs 136.7 s);
+1.94x over base, matching the modelled 1.92x. Single-image latency
+14.6-14.8 ms inside these runs confirms the R6 profiled 14.52 ms.
