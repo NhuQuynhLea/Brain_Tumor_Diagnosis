@@ -1,0 +1,9 @@
+C:\Users\Admin\Brain_Tumor_Diagnosis\.venv\Lib\site-packages\albumentations\__init__.py:24: UserWarning: A new version of Albumentations is available: 2.0.8 (you have 1.4.21). Upgrade using: pip install -U albumentations. To disable automatic update checks, set the environment variable NO_ALBUMENTATIONS_UPDATE to 1.
+  check_for_updates()
+11:42:30 | INFO | Run dir: results\runs\20261009_033959_run_all_brats_ft_s456
+11:42:30 | INFO | Evaluating mpac_resnet from results\runs\20261009_033959_run_all_brats_ft_s456\models\mpac_resnet\best.pt on C:\Users\Admin\Brain_Tumor_Diagnosis\data\external\brats2020\test.csv (cuda)
+11:42:33 | INFO | AUC macro: 0.9146
+11:42:33 | INFO | Metrics: acc=0.8636 prec=0.7949 rec=0.8162 spec=0.8162 f1=0.8046
+11:42:33 | INFO | Misclassified: 191 / 1400 (13.6%)
+11:42:33 | INFO | Subject-level (n=56): acc=0.8929 f1=0.8409
+11:42:34 | INFO | Updated results\runs\20261009_033959_run_all_brats_ft_s456\metrics\model_comparison.csv

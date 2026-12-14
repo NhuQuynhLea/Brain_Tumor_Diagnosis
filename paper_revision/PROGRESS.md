@@ -77,3 +77,41 @@ outputs into its own folder here; `logs/` holds full stdout/stderr.
 [2026-12-13 23:28:35] DONE   R8 random-gating control (10 reps, LS-Net BraTS s42)
 [2026-12-13 23:28:35] COPIED results/runs/20261213_232820_tta_rev_randomgate -> R8_random_gating/
 [2026-12-13 23:28:35] ================ ROUND 2 COMPLETE ================
+[11:41:24] START R9a s456 eval custom_cnn
+[11:41:40] DONE  R9a s456 eval custom_cnn (rc=0)
+[11:41:40] START R9a s456 eval efficientnet_tiny
+[11:41:49] DONE  R9a s456 eval efficientnet_tiny (rc=0)
+[11:41:49] START R9a s456 eval efficientnetb0
+[11:41:59] DONE  R9a s456 eval efficientnetb0 (rc=0)
+[11:41:59] START R9a s456 eval lsnet
+[11:42:08] DONE  R9a s456 eval lsnet (rc=0)
+[11:42:08] START R9a s456 eval mobilenet_tiny
+[11:42:16] DONE  R9a s456 eval mobilenet_tiny (rc=0)
+[11:42:16] START R9a s456 eval mobilenetv2
+[11:42:26] DONE  R9a s456 eval mobilenetv2 (rc=0)
+[11:42:26] START R9a s456 eval mpac_resnet
+[11:42:35] DONE  R9a s456 eval mpac_resnet (rc=0)
+[11:42:35] START R9a s456 eval mpac_resnet_tiny
+[11:42:44] DONE  R9a s456 eval mpac_resnet_tiny (rc=0)
+[11:42:44] START R9a s456 eval resnet18
+[11:42:53] DONE  R9a s456 eval resnet18 (rc=0)
+[11:42:54] START R9a s456 eval resnet50
+[11:43:05] DONE  R9a s456 eval resnet50 (rc=0)
+[11:43:05] START R9a s456 eval resnet_tiny
+[11:43:14] DONE  R9a s456 eval resnet_tiny (rc=0)
+[11:43:14] START R9a s456 eval vgg16
+[11:43:29] DONE  R9a s456 eval vgg16 (rc=0)
+[11:43:29] START R9b lsnet mcgtta s456
+[11:43:40] DONE  R9b lsnet mcgtta s456 (rc=0)
+[11:43:40] START R9c table3
+[11:43:41] DONE  R9c table3 (rc=0)
+[11:43:41] START R9d patient bootstrap
+[11:44:01] DONE  R9d patient bootstrap (rc=0)
+[11:44:01] START R10 cpu mcgtta wallclock+rss
+[11:44:13] DONE  R10 cpu mcgtta wallclock+rss (rc=0)
+[11:44:13] ROUND3 COMPLETE
+
+[11:45] ROUND3-FIX make_table3: lgg_caught derived from recall*support; md writer w/o tabulate
+[11:46] ROUND3-FIX R10: real MCG-TTA wall-clock path added to run_tta_eval (probe+escalation);
+        measured CPU mcgtta 4.99s total / 3.57 ms-per-slice vs full-TTA 14.34s / 10.24 ms
+[11:46] ROUND3-FIX peak RSS for full eval pipeline: 1479 MB (mem_watch)

@@ -1,0 +1,3 @@
+model,strategy,variant,tau,n_triggered,trigger_rate,n_escalated,extra_forwards,modelled_ms,accuracy,f1_macro,auc_macro,subject_acc,subject_f1,hgg_caught,hgg_support,lgg_caught,lgg_support
+lsnet,mcgtta,mcgtta6_t80,0.8,430,0.3071,178,1394,4.31,0.8907142857142857,0.8485018873609411,0.9152545454545455,0.9107142857142857,0.871264367816092,41,44,10,12
+lsnet,none,base,0.8,0,0.0,0,0,2.16,0.8721428571428571,0.815228667427085,0.902790909090909,0.8928571428571429,0.8303030303030303,42,44,8,12

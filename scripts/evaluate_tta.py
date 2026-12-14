@@ -233,9 +233,11 @@ def main() -> None:
 
     try:
         # Real wall-clock path for none/full (single mode, no sweep)
-        if len(modes) == 1 and modes[0] in ("none", "full") and not args.tau_sweep:
+        if len(modes) == 1 and modes[0] in ("none", "full", "mcgtta") \
+                and not args.tau_sweep:
             res = run_tta_eval(model, df, cfg, device, mode=modes[0],
-                               n_views=args.tta_views, batch_size=batch_size)
+                               n_views=args.tta_views, batch_size=batch_size,
+                               tau=args.tau)
             variant = variant_name(modes[0], args.tau, args.tta_views)
             probs, trigger = res["probs"], res["trigger"]
             yt = y_true

@@ -138,9 +138,11 @@ def simulate_mcgtta(probs_T: np.ndarray, idx_T: np.ndarray, p0: np.ndarray,
 
 
 def run_tta_eval(model, df: pd.DataFrame, cfg, device, mode: str = "none",
-                 n_views: int = 5, batch_size: int = 32) -> dict:
-    """Plain or full-TTA evaluation over a manifest DataFrame; measures real
-    wall-clock timing. mode: "none" (identity view only) or "full" (all views)."""
+                 n_views: int = 5, batch_size: int = 32,
+                 tau: float = 0.8) -> dict:
+    """Plain, full-TTA or MCG-TTA evaluation over a manifest DataFrame; measures
+    real wall-clock timing. mode: "none" (identity view only), "full" (all
+    views) or "mcgtta" (gated probe+escalation policy, only timed path)."""
     views = build_tta_views(cfg)[:max(1, n_views)]
     n = len(df)
 
@@ -155,6 +157,7 @@ def run_tta_eval(model, df: pd.DataFrame, cfg, device, mode: str = "none",
 
     probs, trigger = probs0.copy(), np.zeros(n, dtype=bool)
     tta_s = 0.0
+    n_esc = 0
     if mode == "full" and len(views) > 1:
         idx = np.arange(n)
         trigger[idx] = True
@@ -163,10 +166,42 @@ def run_tta_eval(model, df: pd.DataFrame, cfg, device, mode: str = "none",
             vprobs = forward_views(model, [imgs[i] for i in idx], views[1:],
                                    device, batch_size,
                                    desc=f"TTA pass ({len(idx)} triggered)")
-            if device.type == "cuda":
-                torch.cuda.synchronize()
             probs[idx] = (probs0[idx] + vprobs.sum(axis=1)) / len(views)
         tta_s = time.perf_counter() - t2
+    elif mode == "mcgtta" and len(views) > 1:
+        gated = np.where(probs0.max(1) < tau)[0]
+        trigger[gated] = True
+        probe_ids = [i for i, v in enumerate(views)
+                     if v[0].startswith("scale")]
+        rest_ids = [i for i in range(1, len(views)) if i not in probe_ids]
+        t2 = time.perf_counter()
+        if len(gated):
+            pv = [views[i] for i in probe_ids]
+            p_probe = forward_views(model, [imgs[i] for i in gated], pv,
+                                    device, batch_size,
+                                    desc=f"Probe pass ({len(gated)} gated)")
+            votes = np.stack(
+                [probs0[gated].argmax(1)]
+                + [p_probe[:, j].argmax(1) for j in range(len(pv))], axis=1)
+            esc_m = (votes != votes[:, :1]).any(1)
+            esc, agree = gated[esc_m], gated[~esc_m]
+            n_esc = len(esc)
+            probs[agree] = (probs0[agree]
+                            + p_probe[~esc_m].sum(1)) / (1 + len(pv))
+            if len(esc):
+                extra = p_probe[esc_m].sum(1)
+                if rest_ids:
+                    p_rest = forward_views(
+                        model, [imgs[i] for i in esc],
+                        [views[i] for i in rest_ids], device, batch_size,
+                        desc=f"Escalation ({len(esc)} rows)")
+                    extra = extra + p_rest.sum(1)
+                    probs[esc] = (probs0[esc] + extra) / len(views)
+                else:
+                    probs[esc] = (probs0[esc] + extra) / (1 + len(pv))
+        tta_s = time.perf_counter() - t2
+    if device.type == "cuda":
+        torch.cuda.synchronize()
 
     total_s = time.perf_counter() - t0
     return {
@@ -180,6 +215,7 @@ def run_tta_eval(model, df: pd.DataFrame, cfg, device, mode: str = "none",
             "n_views": len(views),
             "n_samples": n,
             "n_triggered": int(trigger.sum()),
+            "n_escalated": int(n_esc),
             "trigger_rate": float(trigger.mean()),
             "load_s": round(t_load - t0, 3),
             "pass1_s": round(t1 - t_load, 3),

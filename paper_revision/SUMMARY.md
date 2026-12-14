@@ -139,3 +139,40 @@ speedup (12.6×) than the submitted 6.01×. Report the protocol + CPU model
 exactly.
 
 ## Status: all 6 tasks complete
+
+## R9 — BraTS seed-456 + full 3-seed Table III (round 3)
+
+**Split counts confirmed against manifests** (correct the draft):
+train = 257 subjects (204 HGG / 53 LGG), val = 55 (44/11), test = 56 (44/12).
+
+**Full 3-seed Table III** (`R9_s456_table3/table3_3seed.csv`): all models x
+seeds 42/123/456 (custom_cnn_tiny has no s456 checkpoint -> n=2). Top by
+slice F1: vgg16 .8808+-.0214, resnet50 .8505+-.0078, lsnet .8185+-.0170.
+LS-Net patient F1 3-seed: .8723+-.0370; LGG pooled 28/36 = .778.
+
+**Patient-level bootstrap (10k resamples, LS-Net base vs MCG-TTA):**
+- s42: identical (acc .9286, F1 .8998, LGG 11/12 both)
+- s123: MCG-TTA lower — acc -.0179 [-.054,0], F1 -.0237 [-.082,0]
+- s456: MCG-TTA higher — acc +.0179 [-.036,+.071], F1 +.0410 [-.049,+.155]
+- Pooled patient F1: base .8723 vs MCG-TTA .8781 -> patient-level effect is
+  seed-dependent and nets ~neutral, NOT a consistent cost.
+
+## R10 — real CPU MCG-TTA wall-clock + peak memory (i7-14700, 1-thread env)
+
+New real timed path in run_tta_eval (probe pass on gated rows + escalation
+pass on disagreements) — matches replay-path metrics exactly (F1 .8552,
+trigger 31.9%), validating the implementation.
+
+| pipeline | total_s (1400 img) | ms/slice |
+|---|---|---|
+| base (none)   | 2.81  | 2.00 |
+| MCG-TTA real  | 4.99  | 3.57 |
+| full-TTA      | 14.34 | 10.24 |
+
+MCG-TTA = **2.87x faster than full TTA measured wall-clock** (tta_s 2.13s vs
+11.52s). Peak process RSS: ~1.48 GB for the full eval pipeline.
+
+Caution: base_single_ms inside evaluate_tta runs (2.1-4.6 ms) is inconsistent
+with the profiled single-image latency (14.52 ms, 50wu/200timed protocol) —
+quote the cpu_profile_1t.csv protocol for single-image latency and the
+wall-clock table for pipeline throughput.
