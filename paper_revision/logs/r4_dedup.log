@@ -1,0 +1,51 @@
+Hashing train/val/test ...
+Pairwise distances test->train ...
+{
+  "hash": "dHash-256 (17x16 LANCZOS, horizontal diff)",
+  "n_test": 1052,
+  "exact_d0": 64,
+  "within_d5": 179,
+  "within_d10": 205,
+  "within_d5_by_label": {
+    "notumor": 149,
+    "meningioma": 27,
+    "glioma": 2,
+    "pituitary": 1
+  }
+}
+subset                    all  dedup
+model             seed              
+efficientnet_tiny 42    97.72  97.37
+                  123   98.19  97.82
+                  456   98.48  98.28
+efficientnetb0    42    99.24  99.08
+                  123   99.24  99.08
+                  456   98.76  98.51
+lsnet             42    98.10  97.82
+                  123   98.19  97.82
+                  456   98.57  98.28
+mobilenet_tiny    42    97.62  97.25
+                  123   97.81  97.37
+                  456   97.53  97.14
+mobilenetv2       42    98.48  98.17
+                  123   98.76  98.51
+                  456   98.10  97.94
+mpac_resnet       42    97.62  97.14
+                  123   98.48  98.17
+                  456   98.19  97.82
+mpac_resnet_tiny  42    98.10  97.82
+                  123   98.00  97.59
+                  456   98.57  98.28
+resnet18          42    99.24  99.20
+                  123   98.38  98.17
+                  456   98.48  98.17
+resnet50          42    99.33  99.20
+                  123   99.05  98.97
+                  456   99.05  98.85
+resnet_tiny       42    97.62  97.48
+                  123   97.62  97.14
+                  456   97.91  97.48
+vgg16             42    98.86  98.74
+                  123   98.95  98.74
+                  456   98.76  98.51
+Wrote paper_revision\R4_near_duplicates

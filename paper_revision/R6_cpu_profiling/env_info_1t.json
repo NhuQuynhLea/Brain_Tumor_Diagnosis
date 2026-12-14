@@ -1,0 +1,11 @@
+{
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "machine": "AMD64",
+  "os": "Windows 11 (10.0.26200)",
+  "python": "3.13.13",
+  "torch": "2.14.0+cu126",
+  "omp_threads": "1",
+  "mkl_threads": "1",
+  "ram_gb": 16.9,
+  "openmp_threads_max": 1
+}

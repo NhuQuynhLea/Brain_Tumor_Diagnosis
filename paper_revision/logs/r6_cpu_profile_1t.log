@@ -1,0 +1,24 @@
+{
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "machine": "AMD64",
+  "os": "Windows 11 (10.0.26200)",
+  "python": "3.13.13",
+  "torch": "2.14.0+cu126",
+  "omp_threads": "1",
+  "mkl_threads": "1",
+  "ram_gb": 16.9,
+  "openmp_threads_max": 1
+}
+W1213 23:05:19.395000 6800 .venv\Lib\site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+vgg16                median=593.84ms p95=598.05ms peakRSS=0MB
+resnet50             median=182.93ms p95=186.42ms peakRSS=7MB
+resnet18             median=86.52ms p95=88.78ms peakRSS=10MB
+efficientnetb0       median=38.41ms p95=39.10ms peakRSS=2MB
+mobilenetv2          median=22.29ms p95=22.75ms peakRSS=1MB
+mpac_resnet          median=55.28ms p95=55.68ms peakRSS=0MB
+resnet_tiny          median=49.19ms p95=49.77ms peakRSS=8MB
+lsnet                median=14.52ms p95=14.87ms peakRSS=2MB
+efficientnet_tiny    median=17.48ms p95=17.82ms peakRSS=1MB
+mpac_resnet_tiny     median=28.70ms p95=29.24ms peakRSS=1MB
+mobilenet_tiny       median=8.91ms p95=9.21ms peakRSS=0MB
+Wrote paper_revision\R6_cpu_profiling

@@ -1,0 +1,15 @@
+{
+  "mode": "full",
+  "tau": 0.8,
+  "n_views": 5,
+  "n_samples": 1400,
+  "n_triggered": 1400,
+  "trigger_rate": 1.0,
+  "load_s": 2.173,
+  "pass1_s": 8.76,
+  "tta_s": 42.023,
+  "total_s": 52.955,
+  "effective_ms_per_slice": 37.83,
+  "base_single_ms": 5.604200065135956,
+  "modelled_ms": 28.02
+}

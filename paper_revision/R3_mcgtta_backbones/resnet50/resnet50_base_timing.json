@@ -1,0 +1,12 @@
+{
+  "mode": "none",
+  "tau": 0.8,
+  "n_views": 6,
+  "n_samples": 1400,
+  "n_triggered": 0,
+  "trigger_rate": 0.0,
+  "n_escalated": 0,
+  "extra_forwards": 0,
+  "base_single_ms": 7.643300108611584,
+  "modelled_ms": 7.64
+}

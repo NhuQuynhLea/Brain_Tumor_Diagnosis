@@ -1,0 +1,12 @@
+{
+  "mode": "mcgtta",
+  "tau": 0.8,
+  "n_views": 6,
+  "n_samples": 1400,
+  "n_triggered": 1195,
+  "trigger_rate": 0.8535714285714285,
+  "n_escalated": 512,
+  "extra_forwards": 3926,
+  "base_single_ms": 6.258999928832054,
+  "modelled_ms": 23.81
+}

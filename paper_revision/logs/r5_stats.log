@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "C:\Users\Admin\Brain_Tumor_Diagnosis\.venv\Lib\site-packages\pandas\core\indexes\base.py", line 3805, in get_loc
+    return self._engine.get_loc(casted_key)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas\\_libs\\hashtable_class_helper.pxi", line 7081, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas\\_libs\\hashtable_class_helper.pxi", line 7089, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'y_true_a'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Admin\Brain_Tumor_Diagnosis\paper_revision\scripts\paper_stats.py", line 233, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Admin\Brain_Tumor_Diagnosis\paper_revision\scripts\paper_stats.py", line 113, in main
+    ca = (m["y_pred_a"] == m["y_true_a"]).to_numpy()
+                           ~^^^^^^^^^^^^
+  File "C:\Users\Admin\Brain_Tumor_Diagnosis\.venv\Lib\site-packages\pandas\core\frame.py", line 4102, in __getitem__
+    indexer = self.columns.get_loc(key)
+  File "C:\Users\Admin\Brain_Tumor_Diagnosis\.venv\Lib\site-packages\pandas\core\indexes\base.py", line 3812, in get_loc
+    raise KeyError(key) from err
+KeyError: 'y_true_a'

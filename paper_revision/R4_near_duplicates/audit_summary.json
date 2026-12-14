@@ -1,0 +1,14 @@
+{
+  "hash": "dHash-256 (17x16 LANCZOS, horizontal diff)",
+  "n_test": 1052,
+  "exact_d0": 64,
+  "within_d5": 179,
+  "within_d10": 205,
+  "within_d5_by_label": {
+    "notumor": 149,
+    "meningioma": 27,
+    "glioma": 2,
+    "pituitary": 1
+  },
+  "dedup_subset_n": 873
+}

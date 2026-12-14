@@ -1,0 +1,18 @@
+{
+  "accuracy": 0.925,
+  "precision_macro": 0.8782539430992635,
+  "recall_macro": 0.9122727272727273,
+  "specificity_macro": 0.9122727272727273,
+  "f1_macro": 0.8935460673962019,
+  "hgg_precision": 0.9688972667295005,
+  "hgg_recall": 0.9345454545454546,
+  "hgg_specificity": 0.89,
+  "hgg_f1": 0.951411383618695,
+  "hgg_support": 1100,
+  "lgg_precision": 0.7876106194690266,
+  "lgg_recall": 0.89,
+  "lgg_specificity": 0.9345454545454546,
+  "lgg_f1": 0.8356807511737089,
+  "lgg_support": 300,
+  "auc_macro": 0.9691303030303029
+}
